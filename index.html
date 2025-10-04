@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderer</title>
+    <link rel="stylesheet" href="https://unpkg.com/reactflow@11/dist/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'brand-blue': '#2563EB',
+              'brand-blue-dark': '#1D4ED8',
+              'brand-purple': '#8B5CF6',
+              'brand-purple-dark': '#7C3AED',
+
+              // Light Theme
+              'light-bg': '#F9FAFB',
+              'light-bg-secondary': '#F3F4F6',
+              'light-card': '#FFFFFF',
+              'light-card-secondary': '#F9FAFB',
+              'light-border': '#E5E7EB',
+              'light-text-primary': '#111827',
+              'light-text-secondary': '#6B7280',
+              
+              // Dark Theme (Pure Black/Grey)
+              'dark-bg': '#0D0D0D',
+              'dark-bg-secondary': '#181818',
+              'dark-card': '#1F1F1F',
+              'dark-card-secondary': '#2A2A2A',
+              'dark-border': '#2D2D2D',
+              'dark-text-primary': '#F9FAFB',
+              'dark-text-secondary': '#9CA3AF',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      /* For Webkit-based browsers (Chrome, Safari, Edge) */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .dark ::-webkit-scrollbar-track { background: #1F1F1F; }
+      .light ::-webkit-scrollbar-track { background: #F1F5F9; }
+      .dark ::-webkit-scrollbar-thumb { background-color: #4A4A4A; border-color: #1F1F1F; }
+      .light ::-webkit-scrollbar-thumb { background-color: #CBD5E1; border-color: #F1F5F9; }
+      .dark ::-webkit-scrollbar-thumb:hover { background-color: #6A6A6A; }
+      .light ::-webkit-scrollbar-thumb:hover { background-color: #94A3B8; }
+
+      /* Custom Checkbox Styles */
+      input[type="checkbox"] {
+        -webkit-appearance: none; -moz-appearance: none; appearance: none;
+        width: 1.15rem; height: 1.15rem; border-radius: 0.25rem;
+        display: inline-grid; place-content: center; cursor: pointer;
+        transition: all 0.2s ease-in-out;
+      }
+      .light input[type="checkbox"] { background-color: #F1F5F9; border: 1px solid #CBD5E1; }
+      .dark input[type="checkbox"] { background-color: #2A2A2A; border: 1px solid #4A4A4A; }
+      .light input[type="checkbox"]:hover { border-color: #2563EB; }
+      .dark input[type="checkbox"]:hover { border-color: #8B5CF6; }
+      .light input[type="checkbox"]:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #2563EB; }
+      .dark input[type="checkbox"]:focus-visible { outline: none; box-shadow: 0 0 0 2px #1F1F1F, 0 0 0 4px #8B5CF6; }
+      .light input[type="checkbox"]:checked { background-color: #2563EB; border-color: #2563EB; }
+      .dark input[type="checkbox"]:checked { background-color: #8B5CF6; border-color: #8B5CF6; }
+      input[type="checkbox"]::before {
+        content: ''; width: 0.65em; height: 0.65em; transform: scale(0);
+        transition: 120ms transform ease-in-out; box-shadow: inset 1em 1em white;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      }
+      input[type="checkbox"]:checked::before { transform: scale(1); }
+      
+      /* Custom overrides for ReactFlow default nodes to allow for fully custom nodes */
+      .react-flow__node-default,
+      .react-flow__node-input,
+      .react-flow__node-output {
+        padding: 0;
+        border: none;
+        background: transparent;
+        width: auto;
+        height: auto;
+        box-shadow: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "papaparse": "https://unpkg.com/papaparse@5.4.1/papaparse.min.js",
+    "chart.js": "https://esm.sh/chart.js@4.4.3",
+    "react-chartjs-2": "https://esm.sh/react-chartjs-2@5.2.0",
+    "reactflow": "https://esm.sh/reactflow@11",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0",
+    "chartjs-adapter-date-fns": "https://esm.sh/chartjs-adapter-date-fns@3.0.0",
+    "date-fns": "https://esm.sh/date-fns@3.6.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-light-bg text-light-text-primary dark:bg-dark-bg dark:text-dark-text-primary antialiased">
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+  </body>
+</html>

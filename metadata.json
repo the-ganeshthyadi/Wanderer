@@ -1,0 +1,5 @@
+{
+  "name": "Data Insights AI",
+  "description": "An interactive web application for data analysis and visualization. Upload datasets, view automated data profiles, generate insightful charts, and track key metrics. Built with a sleek, modern dark-theme interface.",
+  "requestFramePermissions": []
+}
